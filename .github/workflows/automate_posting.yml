@@ -1,0 +1,62 @@
+name: Automate X and Note Posting
+
+on:
+  schedule:
+    # 毎日日本時間の朝8時 (UTCで前日23:00) にXへ投稿
+    - cron: '0 23 * * *'
+    # 毎週月曜の日本時間朝9時 (UTCで月曜0:00) にNoteドラフト生成
+    - cron: '0 0 * * 1'
+  workflow_dispatch: # 手動実行用
+
+jobs:
+  post-to-x:
+    runs-on: ubuntu-latest
+    # cronが '0 23 * * *' の時、または手動実行時に実行
+    if: github.event.schedule == '0 23 * * *' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run X Automation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: python src/main.py --task x
+
+  generate-note:
+    runs-on: ubuntu-latest
+    # cronが '0 0 * * 1' の時、または手動実行時に実行
+    if: github.event.schedule == '0 0 * * 1' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Note Automation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python src/main.py --task note
+
+      - name: Upload Note Draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: note-draft
+          path: note_draft.md

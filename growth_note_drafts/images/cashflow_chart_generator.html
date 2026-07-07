@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>キャッシュフロー推移</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #f8f9fa; margin: 0; }
+        .chart-container { width: 800px; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        button { margin-top: 30px; padding: 12px 24px; font-size: 16px; cursor: pointer; background: #000; color: white; border: none; border-radius: 6px; font-weight: bold; transition: background 0.2s; }
+        button:hover { background: #333; }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+    <button onclick="downloadPNG()">ここをクリックして画像（PNG）をダウンロード</button>
+
+    <script>
+        // 白背景にするためのプラグイン
+        const customCanvasBackgroundColor = {
+            id: 'customCanvasBackgroundColor',
+            beforeDraw: (chart, args, options) => {
+                const {ctx} = chart;
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-over';
+                ctx.fillStyle = options.color || '#ffffff';
+                ctx.fillRect(0, 0, chart.width, chart.height);
+                ctx.restore();
+            }
+        };
+
+        const ctx = document.getElementById('myChart').getContext('2d');
+        const myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['獲得時', '1ヶ月', '3ヶ月', '5ヶ月', '7ヶ月', '10ヶ月(回収)', '12ヶ月'],
+                datasets: [{
+                    label: '累積利益 (万円)',
+                    data: [-10, -9, -7, -5, -3, 0, 2],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(75, 192, 192, 0.7)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    customCanvasBackgroundColor: { color: 'white' },
+                    title: {
+                        display: true,
+                        text: '初期費用ゼロの継続型ビジネスにおける累積キャッシュフロー推移',
+                        font: { size: 18, weight: 'bold' },
+                        padding: { bottom: 20 }
+                    },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        min: -15,
+                        max: 5,
+                        title: { display: true, text: '累積利益 (万円)', font: { size: 14 } },
+                        grid: { color: '#eee' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            },
+            plugins: [customCanvasBackgroundColor]
+        });
+
+        function downloadPNG() {
+            const link = document.createElement('a');
+            link.download = '01_domain_cashflow.png';
+            link.href = document.getElementById('myChart').toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>

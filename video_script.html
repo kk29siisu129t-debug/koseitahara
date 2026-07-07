@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>田原式動画台本：参入障壁・モート構築</title>
+<style>
+  :root {
+    --font-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    --color-text-primary: #222222;
+    --color-text-secondary: #444444;
+    --color-text-tertiary: #777777;
+    --color-text-info: #0056b3;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f0f0f0;
+    --color-background-tertiary: #e2e2e2;
+    --color-background-info: #e6f2ff;
+    --color-border-primary: #222222;
+    --color-border-secondary: #cccccc;
+    --color-border-tertiary: #dddddd;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px;
+  }
+  
+  h2.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-sans); background-color: #f4f6f8; padding: 20px;}
+  .wrap{padding:3rem;max-width:960px; margin: 0 auto; background: var(--color-background-primary); border-radius: var(--border-radius-lg); box-shadow: 0 8px 24px rgba(0,0,0,0.08);}
+  .nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2rem}
+  .nav button{font-size:16px;padding:10px 20px;border-radius:30px;border:1px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:all .2s ease;font-weight:500;}
+  .nav button.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary);font-weight:bold;transform:scale(1.05);}
+  .nav button:hover:not(.active){background:var(--color-background-secondary);transform:translateY(-2px);}
+  .section{display:none}
+  .section.show{display:block; animation: fadeIn 0.4s ease-out;}
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .header{margin-bottom:2rem}
+  .label{font-size:15px;font-weight:bold;color:var(--color-text-tertiary);letter-spacing:.08em;margin-bottom:8px}
+  .title{font-size:32px;font-weight:bold;color:var(--color-text-primary);line-height:1.5}
+  .time-badge{display:inline-block;font-size:16px;color:var(--color-text-info);background:var(--color-background-info);border-radius:24px;padding:6px 16px;margin-top:12px;font-weight:bold;}
+  .script{font-size:22px;color:var(--color-text-primary);line-height:2.0;white-space:pre-wrap;letter-spacing:0.02em;}
+  .script em{font-style:normal;color:var(--color-text-secondary);font-size:18px}
+  .divider{border:none;border-top:2px solid var(--color-border-tertiary);margin:2.5rem 0}
+  .footer{margin-top:3.5rem;padding-top:2rem;border-top:2px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+  .total{font-size:18px;color:var(--color-text-secondary)}
+  .total strong{color:var(--color-text-primary);font-weight:bold;font-size:20px;}
+  .prev-next{display:flex;gap:16px}
+  .prev-next button{font-size:18px;padding:12px 24px;border-radius:var(--border-radius-md);border:1px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;font-weight:bold;transition:all .2s ease;}
+  .prev-next button:hover:not(:disabled){background:var(--color-background-secondary);transform:translateY(-2px);}
+  .prev-next button:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+  .card{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.5rem 2rem;margin:1.5rem 0;font-size:18px;color:var(--color-text-secondary);line-height:1.8}
+  .card strong{color:var(--color-text-primary);font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h2 class="sr-only">田原式動画台本：参入障壁・モート構築（全7セクション）</h2>
+
+  <nav class="nav" id="nav"></nav>
+
+  <div id="sections"></div>
+
+  <div class="footer">
+    <div class="total">合計目安：<strong id="total-time">約45〜55分</strong></div>
+    <div class="prev-next">
+      <button id="prev-btn" onclick="move(-1)" disabled>← 前へ</button>
+      <button id="next-btn" onclick="move(1)">次へ →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections = [
+  {
+    id: 0,
+    label: "つかみ・結論",
+    time: "約3〜4分",
+    content: `「参入障壁を作ろう」と言った瞬間、ほとんどの経営者は方向を間違えます。この30分で、その間違いに気づいて、本物のモートの作り方が分かります。\n\n当たり前ですが、競合に勝てる会社と、いつかやられる会社の違いは「商品の良し悪し」じゃないです。「構造の違い」です。\n\n僕が10社以上立ち上げてきて、いくつかは勝って、いくつかは撤退して。そこで痛感したのは、「頑張れば勝てる時代は終わった」ということです。\n\n今日話すのは、精神論でも努力論でもない。構造として参入障壁を設計する話です。これを知らずに事業を作り続けるのは、穴の開いたバケツに水を注ぎ続けるのと同じです。自殺行為と言っていい。\n\n聞き終わった後、自分の事業のどこに壁を作れるか、具体的にイメージできている状態にしてください。`
+  },
+  {
+    id: 1,
+    label: "自己信頼の根拠",
+    time: "約2〜3分",
+    content: `なぜ僕がこれを語れるか、少し話します。\n\n公認会計士になって、最初は大企業の監査をやっていました。そこで見えてきたのが、「同じ業界でも、なぜかずっと強い会社とじわじわ死んでいく会社がある」という現実です。数字を見ていると、その違いがはっきり見えてくる。\n\nその後PwCでコンサルをやって、次にベンチャーの社長室に入って、CFO・CXO・社長として10社以上に携わってきました。\n\nそこで一貫して見てきたテーマが、「なぜこの会社は強いのか」「なぜこの会社は真似されて終わったのか」という問いです。\n\n投資家目線、経営者目線、会計士目線、全部足した上で話します。どれか一つの視点じゃないところが、今日の話の価値だと思っています。`
+  },
+  {
+    id: 2,
+    label: "よくある間違い",
+    time: "約6〜8分",
+    content: `まず、よくある勘違いから潰します。これが一番重要です。\n\n勘違い①「良い商品を作れば参入障壁になる」\n\nこれは完全に間違いです。良い商品は参入障壁じゃない。良い商品は「最初の顧客を取れる条件」であって、それだけです。\n\n例えば、飲食店で「うちは料理がうまいから参入障壁がある」と言う経営者がいます。でも隣に同じくらいうまい店が出たら終わりです。味は参入障壁じゃない。\n\n僕が見てきたケースで言うと、ある製造業の会社が「我々の技術力は業界最高水準だ」と言い張っていた。でも3年後には中国メーカーにコスト半分以下で似たものを作られて、じわじわシェアを奪われていった。技術力単体は壁にならない、ということです。\n\n勘違い②「特許があれば守られる」\n\n特許は確かに法的保護になります。でも特許単体で事業を守れる会社なんて、ほぼありません。特許を回避した商品を作られたり、クロスライセンスで交渉されたり。そもそも中小・ベンチャーが特許侵害で訴訟戦えるか、という話です。特許はあくまでパーツ。それだけで壁を作れると思うのは甘い。\n\n勘違い③「先行者利益がある」\n\n先行者利益は存在します。でも「早く始めた」だけでは参入障壁にならない。重要なのは、早く始めた時間をどう使ったか、です。早く始めてデータを積んだ、顧客との関係を作った、コストを下げた、そういう「時間の使い方」が問題です。\n\n優秀な起業家ほど、ここでミスる。「自分たちが一番最初だから大丈夫」と思って、守りの設計をサボる。気づいたら後発の大企業にリソースでぶつけられて詰む、というパターンです。\n\n本質を言います。参入障壁とは「他社がコスト・時間・リソース的に模倣することを断念せざるを得ない状態」のことです。「できない」ではなく「割に合わない」と思わせることです。そこを理解していないから、間違った投資をし続けることになる。`
+  },
+  {
+    id: 3,
+    label: "本論①：構造の説明",
+    time: "約10〜12分",
+    content: `本論に入ります。参入障壁の種類と設計論を構造的に話します。\n\n僕は参入障壁を5つに分類しています。順番に説明します。\n\n━━━━━━━━━━━━━━━━\n① コスト障壁（Cost Advantage）\n━━━━━━━━━━━━━━━━\n\n競合が同じことをやろうとしたとき、自分たちより高いコストがかかる状態を作る、ということです。\n\n具体的には3パターンあります。\n\n一つ目が「規模の経済」。量が増えるほど1個あたりのコストが下がる構造。Amazonが典型です。物流・倉庫・ITシステム、全部スケールで効いてくる。同じことを後発がやろうとしたら初期投資が莫大になる。\n\n二つ目が「独自調達ルート」。原材料や供給元を押さえること。コーヒーチェーンが農家と長期直接契約を結んで、他社が同じ品質の豆を同じ価格で調達できない状態を作る、みたいなやつです。\n\n三つ目が「学習曲線」。やればやるほど上手くなって、コストが下がる。製造業でよくある話で、累積生産量が倍になるたびにコストが一定割合下がっていく。後発は最初から不利な状態でスタートすることになる。\n\n━━━━━━━━━━━━━━━━\n② ネットワーク効果（Network Effects）\n━━━━━━━━━━━━━━━━\n\nユーザーが増えるほど、サービスの価値が上がる構造です。これが一番強い参入障壁と言っていい。\n\nLINEを想像してください。友達がみんなLINEを使っているから自分も使わざるを得ない。「私はSNSに疲れたからLINEをやめます」と言っても、連絡が取れなくなるから実質やめられない。これがネットワーク効果の恐ろしさです。\n\nネットワーク効果は2種類あります。\n\n直接型：ユーザー同士が繋がるほど価値が上がるもの（SNS、メッセージアプリ）。間接型：片方のユーザーが増えると、もう片方のユーザーにとって価値が上がるもの（プラットフォーム型）。Uberで言えば、ドライバーが増えると乗客の待ち時間が減って価値が上がり、乗客が増えるとドライバーの稼働率が上がって参加するメリットが増える。\n\n注意点は、ネットワーク効果は「最初の段階では弱点になる」ということです。ユーザーがゼロの状態では価値もゼロ。だからスタートの設計が超重要で、ここをサボると立ち上がらない。\n\n━━━━━━━━━━━━━━━━\n③ 切り替えコスト（Switching Costs）\n━━━━━━━━━━━━━━━━\n\n顧客が他社に乗り換えようとしたとき、時間・金・手間・心理的コストがかかる状態を作ること。\n\nSalesforceがいまだにCRMの王者であり続けている理由がこれです。一度導入したら、社内のデータ・業務フロー・従業員の習熟、全部がSalesforceに最適化される。「もっと安いCRMがあります」と言われても、乗り換えにかかるコストと混乱を考えたら、割に合わないと判断される。\n\n切り替えコストを設計する上で意識すべきことが3つあります。\n\nデータの蓄積：顧客が使えば使うほど価値あるデータが溜まっていく。そのデータが他のサービスで使えない状態にする。習慣・ワークフローへの組み込み：単なるツールじゃなく、業務プロセスの一部になること。カスタマイズ・連携：その顧客固有の設定・連携を積み上げること。\n\n━━━━━━━━━━━━━━━━\n④ 無形資産（Intangible Assets）\n━━━━━━━━━━━━━━━━\n\nブランド・特許・ライセンス・顧客の信頼など、数字には出にくいが確実に機能している資産のことです。\n\nブランドで言うと、ルイ・ヴィトンのバッグと同じ品質のバッグを中国で作っても、誰も同じ値段では買わない。これがブランドの参入障壁です。\n\nただ、ブランドは一番時間がかかる。すぐには作れないし、壊れたら回復に時間がかかる。ブランドを参入障壁として設計するなら、最初から「誰に対して何を約束するブランドか」を明確にした上で、一貫した行動を10年単位で積み上げる覚悟が必要です。\n\n━━━━━━━━━━━━━━━━\n⑤ 効率的な規模（Efficient Scale）\n━━━━━━━━━━━━━━━━\n\n市場の規模が、競合が参入して利益を出すには小さすぎる状態。地域の独占インフラ（水道・電力・地域路線バス）が典型です。\n\nもし競合が同じ地域に参入してきたら、二社で市場を分け合うことになる。そうなると両社とも採算が取れない。だから参入が起きない、という構造です。\n\nニッチ市場を狙う場合は、この「効率的な規模」を意図的に設計することが有効です。市場を小さく定義しておくことで、大手が参入してもメリットがない状態を作る。\n\n━━━━━━━━━━━━━━━━\n重要な結論：1つの壁では足りない\n━━━━━━━━━━━━━━━━\n\nここが核心です。\n\n参入障壁は「積み重ね」で機能します。1つの壁は突破される。でも、コスト障壁＋切り替えコスト＋ネットワーク効果が重なっていたら、競合が全部を突破するコストと時間は膨大になる。\n\nAppleがその典型です。デバイスの切り替えコスト＋AppStoreエコシステム＋iCloudのデータ連携＋ブランド、全部が積み重なっている。どれか一個を攻略しても意味がない。\n\nこれを僕は「モートの多重化」と呼んでいます。`
+  },
+  {
+    id: 4,
+    label: "本論②：実体験・具体例",
+    time: "約10〜12分",
+    content: `これ、実際にあった話なんですけど。\n\n━━━━━━━━━━━━━━━━\n失敗事例：壁のない事業で消耗した話\n━━━━━━━━━━━━━━━━\n\n僕が関わった会社の一つで、Webマーケティングの支援事業を立ち上げたことがあります。最初は順調でした。クライアントの成果も出ていたし、口コミで紹介が来ていた。\n\nでも2年後、競合が10社以上出てきた。しかも「同じことを半額でやります」と言う会社が出てきた。\n\nここで気づいたのが、うちには参入障壁が何もなかったということです。良いサービスを提供していたけど、競合が「同じことを安くやる」と言えば価格競争になる。結果、値下げ合戦になって、みんな疲弊して、マーケット全体がレッドオーシャンになった。\n\n何が問題だったか。「再現性の高いノウハウを持っている」というのは参入障壁じゃなかった。再現性が高いということは、他社も再現できるということです。\n\nこの経験から、事業を設計するときに最初に問うようになりました。「3年後、なぜ競合は我々を追い越せないのか。その理由を3つ言えるか」と。言えなければ、その事業は始めない。\n\n━━━━━━━━━━━━━━━━\n成功事例①：データの壁を作った話\n━━━━━━━━━━━━━━━━\n\n別の会社で、人材採用の領域で事業を作ったときの話です。\n\n最初から「データを積む」という設計をしました。どういう候補者が、どういう企業に入って、何年後にどうなったか、というデータを溜め続ける。採用成功率・定着率・昇進率、全部トラッキングする。\n\n最初の2年は正直しんどかった。データが溜まるまでは、他社との差別化が見えにくい。でも3年目あたりから、このデータが「見えない壁」になってきた。\n\n「この企業文化にはこういう特性の人が合う」「このポジションは最初の6ヶ月でこういう支援をすると定着率が上がる」という知見が積み上がっていく。これは後発がいきなり再現できるものじゃない。\n\n財務的に言うと、顧客LTVが伸びました。一度入れた企業が「また頼みたい」と戻ってくるリピート率が業界平均の2倍以上になった。これが切り替えコストとデータ障壁が組み合わさった結果です。\n\n━━━━━━━━━━━━━━━━\n成功事例②：ニッチ×コミュニティの壁\n━━━━━━━━━━━━━━━━\n\nこれ、実際にあった話なんですけど。あるサービス業で、業界を「製薬会社の医師向けコミュニケーション担当者」という超ニッチに絞った会社があります。\n\n最初に聞いたとき「市場が小さすぎる」と思いました。でも、それが狙いだったんです。\n\nそのニッチに特化することで、業界固有の規制・ルール・慣習に詳しくなる。顧客同士がコミュニティを形成する。情報交換・事例共有が起きる。そのコミュニティ自体がサービスの価値になる。\n\n大手が参入しようとしたとき、「この狭い市場に大規模投資しても回収できない」という判断になる。ニッチすぎて大手が本気を出さない状態を意図的に設計したわけです。\n\n効率的な規模の設計として、教科書的な正解です。\n\n━━━━━━━━━━━━━━━━\n数字で見る参入障壁の価値\n━━━━━━━━━━━━━━━━\n\n会計・投資の視点で言うと、参入障壁が強い事業は「継続的な超過利益（ROIC > WACC）」を生み出します。\n\n競争が激しい市場では、長期的に利益は平均化されていく。参入障壁がないビジネスは、競合が入ってきて価格が下がって、最終的に誰も儲からなくなる。\n\n一方でモートがある会社は、競合が入ってきても価格を維持できる。ROICが高い状態を長期間維持できる。これが株価に「プレミアム」として乗ってくる。\n\n投資家がわざわざ「モート」という言葉を使うのは、それが企業価値の中核だからです。バフェットが「幅広い堀のある会社に投資する」と言うのは、感情論じゃなく財務論です。`
+  },
+  {
+    id: 5,
+    label: "問いかけ・ワーク",
+    time: "約4〜5分",
+    content: `ここで一度、自分に問いかけてほしいんですが。\n\n今やっている事業、もしくはこれから作ろうとしている事業に当てはめて考えてください。3つ質問します。\n\n━━━━━━━━━━━━━━━━\n問い①\n━━━━━━━━━━━━━━━━\n\n「今から1年後、資金力のある競合が参入してきたとして、なぜあなたの会社は負けないのか。その理由を3つ言えるか」\n\n言えない人は、今すぐ設計し直す必要があります。「良いサービスを提供し続けるから」は答えじゃないです。それは競合も言える。構造的な理由を3つ。\n\n━━━━━━━━━━━━━━━━\n問い②\n━━━━━━━━━━━━━━━━\n\n「あなたの顧客が他社に乗り換えようとしたとき、何が障壁になっているか」\n\n乗り換えを妨げる要素がないなら、顧客はいつでも離れる。「価格」「関係性」「サービスの良さ」は切り替えコストじゃない。どれもお金と時間で解決できる。本質的な切り替えコストは何か、具体的に答えられるか。\n\n━━━━━━━━━━━━━━━━\n問い③\n━━━━━━━━━━━━━━━━\n\n「今やっていることの中で、3年後に競合が再現するのが最も難しいものは何か」\n\nこれが自社のモートの芽です。もしそれが何もなければ、今日から意識的に積み上げていく必要があります。\n\nこの3つの問いに答えられない状態で事業を続けるのは、参入障壁のない砂上の楼閣です。どこかで必ず崩れる。`
+  },
+  {
+    id: 6,
+    label: "まとめ・ネクストアクション",
+    time: "約2〜3分",
+    content: `要するに、参入障壁は「作ろう」と思ったとき初めて生まれるわけじゃない。最初から設計に組み込まれていないと、後から足そうとしても間に合わないことがほとんどです。\n\n5つの参入障壁——コスト・ネットワーク効果・切り替えコスト・無形資産・効率的な規模——このうち自分の事業に重ねられるものを今日中に特定してください。\n\n明日からやること、3つ言います。\n\n一つ目。今の事業の参入障壁を紙に書き出す。5つの分類のうち、どれが該当するか。該当するものが一つもなければ、それ自体が重大なリスクです。\n\n二つ目。3年後に「競合が再現しにくい状態」を一個決めて、そこへの投資を今月から始める。データでも、コミュニティでも、顧客との深い連携でも。\n\n三つ目。四半期に一回、「今の参入障壁は機能しているか、強化されているか」を経営会議のアジェンダに入れる。参入障壁は放っておくと風化します。意識的にメンテナンスする仕組みが必要です。\n\n参入障壁のない事業は、いつか誰かにとって代わられる。構造で勝てる会社を作ってください。以上です。`
+  }
+];
+
+let current = 0;
+
+function render() {
+  const nav = document.getElementById('nav');
+  const container = document.getElementById('sections');
+  nav.innerHTML = '';
+  container.innerHTML = '';
+
+  sections.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = s.label;
+    btn.className = i === current ? 'active' : '';
+    btn.onclick = () => { current = i; render(); };
+    nav.appendChild(btn);
+
+    const div = document.createElement('div');
+    div.className = 'section' + (i === current ? ' show' : '');
+    div.innerHTML = \`
+      <div class="header">
+        <div class="label">セクション \${i+1} / \${sections.length}</div>
+        <div class="title">\${s.label}</div>
+        <span class="time-badge">\${s.time}</span>
+      </div>
+      <hr class="divider">
+      <div class="script">\${s.content}</div>
+    \`;
+    container.appendChild(div);
+  });
+
+  document.getElementById('prev-btn').disabled = current === 0;
+  document.getElementById('next-btn').disabled = current === sections.length - 1;
+}
+
+function move(dir) {
+  current = Math.max(0, Math.min(sections.length - 1, current + dir));
+  render();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
